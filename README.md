@@ -1,30 +1,42 @@
 # Predicting Quality of Life Index
 
-> **Project reference / reproduction record.** This repository documents an existing project by Oshi Johri. It does not claim authorship of the original implementation or results.
+A machine-learning project to study how economic, social, environmental, and institutional indicators relate to cross-country quality-of-life outcomes.
 
-## Project overview
+## Objectives
 
-The referenced project studies prediction of Quality of Life Index values across 88 countries over 2016–2025. Its reported modelling work compares:
+- Explore cross-country variation in quality-of-life indicators.
+- Build and compare predictive models.
+- Evaluate model performance using appropriate regression metrics.
+- Interpret influential features and communicate the findings.
 
-- **XGBoost** for tabular prediction
-- **LSTM** and **GRU** for sequential prediction
-- **SHAP** for model explainability
+## Planned methodology
 
-The original repository reports an XGBoost test result of R² = 0.9086 (MAE = 7.65, RMSE = 10.04), an LSTM result of R² = 0.9503 (MAE = 5.92), and a GRU result of R² = 0.9378. These are results reported by the original author and have **not been independently reproduced or verified in this repository**.
+1. Identify a publicly accessible dataset and document its source and coverage.
+2. Clean the data and conduct exploratory data analysis.
+3. Establish a baseline regression model.
+4. Compare tree-based models such as XGBoost with sequence models such as LSTM/GRU only if the data structure supports time-series modelling.
+5. Evaluate using R², MAE, and RMSE.
+6. Use SHAP or feature-importance methods to interpret model predictions.
 
-## Original source and attribution
+## Repository structure
 
-- **Original author:** Oshi Johri
-- **Original repository:** https://github.com/johrioshi-0607/Predicting-Quality-of-Life-Index
-- **Academic context stated by the author:** IIT Kanpur; under Dr. Thirumulanathan Dhayaparan
-- **Source files and methodology:** See the original repository.
+```text
+Predicting-Quality-of-Life-Index/
+├── data/          # Dataset documentation; raw data added only when permitted
+├── notebooks/     # Exploration, modelling, and evaluation
+├── src/           # Reusable code
+├── outputs/       # Figures and evaluation results
+└── README.md
+```
 
-The upstream repository does not currently declare a software licence. Accordingly, this repository does not redistribute its notebook, PDFs, datasets, or other source files. Please consult the original author and obtain permission before reusing or redistributing those materials.
+## Current status
 
-## Reproduction status
+Project setup and research design. Dataset selection, implementation, and evaluation are pending. Results will be added only after the models have been run and evaluated in this repository.
 
-This repository is currently a project reference and attribution page. Any future independent implementation, analysis, or extension should be added here with a clear description of what was independently completed, the data sources used, and reproducible evaluation details.
+## Reproducibility
 
-## Suggested tools in the referenced work
+The final version will document the dataset source, preprocessing decisions, train/test strategy, model settings, software requirements, and evaluation procedure.
 
-Python, Jupyter Notebook, XGBoost, recurrent neural networks (LSTM/GRU), and SHAP.
+## Related reading
+
+A related project on this topic: [Predicting Quality of Life Index](https://github.com/johrioshi-0607/Predicting-Quality-of-Life-Index).
