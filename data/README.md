@@ -1,25 +1,40 @@
 # Data documentation
 
-## Sources
-- Quality of Life target: Numbeo country-level Quality of Life Index historical observations. Use official historical country rankings/pages and record exact URLs and retrieval dates for every extract.
-- Predictors: World Bank World Development Indicators API: https://api.worldbank.org/v2
+## Dataset
+The project reconstructs a country-year panel from Numbeo's historical Quality of Life rankings for 2016–2025.
 
-## World Bank indicators
-| Code | Variable |
-|---|---|
-| NY.GDP.PCAP.KD | GDP per capita, constant US$ |
-| NY.GDP.MKTP.KD.ZG | GDP growth (%) |
-| FP.CPI.TOTL.ZG | Inflation (%) |
-| SL.UEM.TOTL.ZS | Unemployment (%) |
-| SP.DYN.LE00.IN | Life expectancy |
-| SE.SEC.ENRR | Secondary school enrolment (%) |
-| EN.ATM.PM25.MC.M3 | PM2.5 exposure |
-| SP.URB.TOTL.IN.ZS | Urban population (%) |
-| NE.TRD.GNFS.ZS | Trade (% of GDP) |
-| EG.ELC.ACCS.ZS | Access to electricity (%) |
+**Collection notebook:** [02_reconstruct_numbeo_dataset.ipynb](../notebooks/02_reconstruct_numbeo_dataset.ipynb)
 
-## Target file format
-numbeo_qol_2016_2025.csv must contain country, year, and quality_of_life_index. Do not invent missing observations or interpolate the target. Preserve source URLs and retrieval dates in a separate collection log. Numbeo indices are crowd-sourced estimates and their methodology has changed over time; document this limitation in the analysis.
+**Source:** https://www.numbeo.com/quality-of-life/rankings_by_country.jsp
 
-## Licensing and data handling
-Check the terms for each source before redistributing downloaded data. World Bank API documentation: https://datahelpdesk.worldbank.org/knowledgebase/topics/125589-developer-information.
+The notebook requests one historical country-ranking table per year using Numbeo's `title=YEAR` parameter and combines the available country records.
+
+## Variables
+- Rank
+- Country
+- Quality of Life Index
+- Purchasing Power Index
+- Safety Index
+- Health Care Index
+- Cost of Living Index
+- Property Price to Income Ratio
+- Traffic Commute Time Index
+- Pollution Index
+- Climate Index
+- Year
+
+The cleaned export also retains `Source_URL` so each observation can be traced to its annual ranking page.
+
+## Reproducibility and limitations
+- The original `QoL.xlsx` workbook was not included in the referenced public repository. This is a new reconstruction from Numbeo's public historical pages, not a byte-for-byte recovery of that workbook.
+- The number of rows may differ from the 752 rows reported for the original workbook because annual country coverage can vary.
+- No missing observations are invented or interpolated. The notebook removes incomplete records and negative index values, then removes duplicate country-year pairs.
+- Numbeo states that its Quality of Life Index combines purchasing power, pollution, housing affordability, cost of living, safety, healthcare, commute time, and climate. Its formula has changed over time, including before December 2017. Cross-year comparisons should therefore be interpreted cautiously.
+- Keep the raw direction of all component indices. Any transformations should be explained and applied explicitly in the modelling notebook.
+
+## Output files
+Running the notebook in Google Colab creates:
+- `numbeo_qol_2016_2025_reconstructed.csv`
+- `numbeo_download_log_2016_2025.csv`
+
+Check Numbeo's terms before redistributing downloaded data.
