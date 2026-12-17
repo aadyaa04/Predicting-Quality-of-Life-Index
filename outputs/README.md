@@ -17,6 +17,6 @@ CSV files in this directory are exported from the project's modelling and diagno
 - [Prediction error summary by model](diagnostic_outputs/prediction_error_summary_by_model.csv): MAE, median absolute error, RMSE, signed error, and under-/overprediction shares for the 2025 holdout.
 - [Prediction errors by QoL quartile](diagnostic_outputs/prediction_errors_by_qol_quartile.csv): country counts and error summaries across four observed QoL groups.
 
-Notebook 06 also exports a detailed country-level prediction error file for all three models. That file is generated in the Colab `diagnostic_outputs` folder.
+- [Country-level prediction errors](diagnostic_outputs/country_level_prediction_errors.csv): actual values, predictions, signed errors, absolute errors, and squared errors for each of 88 countries across all three models (264 model-country records).
 
 The 2025 holdout predictions and metrics are reported as model outputs, not as evidence of causal relationships. The target is a composite index and the predictors are related component indices.
