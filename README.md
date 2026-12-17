@@ -33,6 +33,7 @@ The annual country-ranking pages on [Numbeo](https://www.numbeo.com/quality-of-l
 3. **Modelling sample preparation:** preserve the raw data, identify the zero-target observation, and create a chronological split.
 4. **Model comparison:** fit Linear Regression, Random Forest, and XGBoost using the eight component indices.
 5. **Diagnostics and explainability:** examine coefficients, VIF, residuals, sensitivity to the zero-target row, permutation importance, and SHAP values.
+6. **Prediction error analysis:** compare signed and absolute errors across models, inspect country-level deviations, and summarise Linear Regression errors across observed QoL quartiles.
 
 ## Repository structure
 
@@ -98,7 +99,7 @@ The Linear Regression standardized coefficients were positive for Purchasing Pow
 
 ## Results and downloadable outputs
 
-The model comparison table and country-level 2025 predictions are available in [outputs/model_outputs/](outputs/model_outputs/). Diagnostic exports—including coefficient estimates, VIF, sensitivity results, permutation importance, and SHAP summaries—are available in [outputs/diagnostic_outputs/](outputs/diagnostic_outputs/). A file-by-file guide is provided in [outputs/README.md](outputs/README.md).
+The model comparison table and country-level 2025 predictions are available in [outputs/model_outputs/](outputs/model_outputs/). Diagnostic exports—including coefficient estimates, VIF, sensitivity results, permutation importance, SHAP summaries, model-wise prediction error metrics, and error summaries by QoL quartile—are available in [outputs/diagnostic_outputs/](outputs/diagnostic_outputs/). A file-by-file guide is provided in [outputs/README.md](outputs/README.md).
 
 ## Interpretation and limitations
 
