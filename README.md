@@ -84,6 +84,11 @@ Linear Regression achieved the lowest errors on this 2025 holdout. The very high
 
 The Linear Regression standardized coefficients were positive for Purchasing Power (+0.3969), Safety (+0.1903), Health Care (+0.1114), and Climate (+0.1922), and negative for Property Price-to-Income Ratio (−0.2020), Pollution (−0.3949), Traffic Commute Time (−0.1148), and Cost of Living (−0.0793). These are model associations conditional on the included predictors, not causal effects.
 
+
+## Results and downloadable outputs
+
+The model comparison table and country-level 2025 predictions are available in [outputs/model_outputs/](outputs/model_outputs/). Diagnostic exports—including coefficient estimates, VIF, sensitivity results, permutation importance, and SHAP summaries—are available in [outputs/diagnostic_outputs/](outputs/diagnostic_outputs/). A file-by-file guide is provided in [outputs/README.md](outputs/README.md).
+
 ## Interpretation and limitations
 
 1. The target is a composite index and the predictors are its component indices. High predictive performance is therefore partly expected by construction.
