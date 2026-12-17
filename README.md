@@ -41,13 +41,24 @@ Predicting-Quality-of-Life-Index/
 ├── data/
 │   ├── README.md
 │   └── numbeo_qol_2016_2025_reconstructed.csv
-└── notebooks/
-    ├── 01_data_collection.ipynb
-    ├── 02_reconstruct_numbeo_dataset.ipynb
-    ├── 03_exploratory_data_analysis.ipynb
-    ├── 04_modelling_dataset_preparation.ipynb
-    ├── 05_model_training_and_evaluation.ipynb
-    └── 06_diagnostics_robustness_and_explainability.ipynb
+├── notebooks/
+│   ├── 01_data_collection.ipynb
+│   ├── 02_reconstruct_numbeo_dataset.ipynb
+│   ├── 03_exploratory_data_analysis.ipynb
+│   ├── 04_modelling_dataset_preparation.ipynb
+│   ├── 05_model_training_and_evaluation.ipynb
+│   └── 06_diagnostics_robustness_and_explainability.ipynb
+└── outputs/
+    ├── README.md
+    ├── model_outputs/
+    │   ├── model_comparison_2025.csv
+    │   └── 2025_test_predictions.csv
+    └── diagnostic_outputs/
+        ├── linear_regression_coefficients.csv
+        ├── predictor_vif.csv
+        ├── zero_target_sensitivity.csv
+        ├── permutation_importance.csv
+        └── xgboost_shap_importance.csv
 ```
 
 ## Modelling design
